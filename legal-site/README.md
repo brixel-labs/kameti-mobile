@@ -7,12 +7,17 @@ separate from the app and from the company site (`fhbtechservices.com`).
 Production domain: `kameti.fhbtechservices.com`.
 
 Cloudflare Worker with static assets, named `kameti-site` (Workers & Pages in the dashboard; custom domain
-`kameti.fhbtechservices.com`). It is **not** connected to git: pushing to `develop` does not deploy it. Deploy by hand
+`kameti.brixellabs.ca`). It is **not** connected to git: pushing to `develop` does not deploy it. Deploy by hand
 from this folder after the change is merged:
 
 ```bash
 cd legal-site && npx wrangler deploy
 ```
+
+`worker.js` redirects the old address, `kameti.fhbtechservices.com`, to the same path on the new one. It keeps
+serving `/join/*`, `/v/*` and `/.well-known/*` there, because released apps open invite links on that host only, the
+backend still creates links on it, and Apple and Android don't follow redirects for the app-link files. Remove them from
+`KEEP_ON_OLD_HOST` only after the apps and backend use the new address.
 
 `wrangler.jsonc` holds the project settings (`html_handling: drop-trailing-slash` keeps `/privacy` without a trailing
 slash and stops the `/join/*` and `/v/*` rewrites looping), `.assetsignore` keeps the config and this README out of the
