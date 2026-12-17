@@ -1,12 +1,29 @@
 {
-  // Kameti's site: static files, served as a Cloudflare Worker with assets.
-  // Deploy from this folder: npx wrangler deploy
+  // Static site on Cloudflare Workers. worker.js only redirects the old address.
   "name": "kameti-site",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Cloudflare creates the DNS records for these domains on deploy.
+  "routes": [
+    { "pattern": "kameti.brixellabs.ca", "custom_domain": true },
+    { "pattern": "kameti.fhbtechservices.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "OLD_HOST": "kameti.fhbtechservices.com",
+    "NEW_HOST": "kameti.brixellabs.ca",
+    // Released apps open invite links on this host only, the backend still creates invite
+    // and guest links here, and Apple and Android don't follow redirects for .well-known.
+    // Keep these until the apps and the backend use the new address.
+    "KEEP_ON_OLD_HOST": ["/join/", "/join", "/v/", "/v", "/assets/", "/.well-known/", "/robots.txt"]
+  },
   "assets": {
     "directory": "./",
-    // /privacy, not /privacy/: the same clean URLs the site always had. Also keeps the
-    // /join/* and /v/* rewrites in _redirects from looping.
+    "binding": "ASSETS",
+    // The redirect depends on the host, so it has to run before the files are served.
+    "run_worker_first": true,
+    // /privacy serves privacy/index.html, with no trailing-slash redirect.
     "html_handling": "drop-trailing-slash"
   }
 }
