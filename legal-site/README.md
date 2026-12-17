@@ -25,7 +25,7 @@ or `/v/index.html`: Cloudflare rejects that as a loop.
 - `/` — landing page linking to the pages below
 - `/privacy` — Privacy Policy
 - `/terms` — Terms of Service
-- `/support` — help and contact (kameti@fhbtechservices.com)
+- `/support` — help and contact (support@brixellabs.ca)
 - `/delete-account` — how account deletion works (Google Play requires this URL)
 - `/join/<token>` — where invite links land in a browser. Every `/join/*` path serves the same
   static page (see `_redirects`); it never reads the token, loads nothing, shows no kameti
